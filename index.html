@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>هدية لإقبال</title>
+<meta name="claude:search" content="صفحة هدية تفاعلية بالعربي لإقبال من يوسف. تضغط على الأزرار والقلب حتى تظهر رسالة حب مع أرنوب لطيف ولحن.">
+<style>
+:root{color-scheme:dark}html,body{margin:0;height:100%;background:#1d1216;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;box-sizing:border-box;text-align:center}
+#art{width:min(70vw,280px);aspect-ratio:1;background:#f7b9c9;border-radius:14px;transition:transform .3s}
+#msg{background:#000;border:1px solid #ff6f91;border-radius:12px;padding:12px 18px;font-size:19px;font-weight:700}
+button{font:700 18px system-ui;color:#fff;background:#ff5c82;border:0;border-radius:30px;padding:11px 30px;box-shadow:0 0 18px #ff5c8288;cursor:pointer}
+#heart{font-size:90px;background:none;box-shadow:none;padding:0;color:#ff5c82;animation:p 1s infinite}
+@keyframes p{50%{transform:scale(1.15)}}
+.f{position:fixed;bottom:-30px;color:#ff6f91;pointer-events:none;animation:u 2.5s linear forwards}
+@keyframes u{to{transform:translateY(-110vh);opacity:0}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important}}
+</style></head><body><main>
+<svg id="art" viewBox="0 0 200 200" aria-label="أرنوب">
+<g fill="#fff" stroke="#5a2a37" stroke-width="4"><ellipse cx="72" cy="55" rx="18" ry="45" transform="rotate(-12 72 55)"/><ellipse cx="128" cy="55" rx="18" ry="45" transform="rotate(12 128 55)"/><ellipse cx="100" cy="128" rx="65" ry="55"/></g>
+<g fill="#5a2a37"><circle cx="77" cy="120" r="7"/><circle cx="123" cy="120" r="7"/></g>
+<g fill="#ff8fa8"><ellipse cx="62" cy="142" rx="12" ry="7"/><ellipse cx="138" cy="142" rx="12" ry="7"/></g>
+<path d="M88 140q6 10 12 0q6 10 12 0" fill="none" stroke="#5a2a37" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<div id="msg" aria-live="polite"></div>
+<button id="btn"></button>
+<button id="heart" hidden aria-label="القلب">♥</button>
+</main>
+<script>
+const s=[["هلو إقبال 🌸","هلووو"],["إقبال عندي سؤال إلج","شنو هو؟"],["بس مستحي أسألج 🙈","اسألني"],["تحبين يوسف لو لا؟؟","🤭"],["شنو هاا 😒 تحبين يوسف لو لا","مدري"],["إذا تحبين يوسف دوسي على القلب 🥹",""],["أحبج هواي وأتمنى أبقى وياج العمر كله","أستحي وأحبج 🙈❤️"],["إقبال ويوسف، للأبد ♥","العودة للبداية ♥"]];
+let i=0,ac;
+function show(){const[m,b]=s[i];msg.textContent=m;btn.textContent=b;btn.hidden=!b;heart.hidden=!!b;art.style.transform=`rotate(${[0,-5,5][i%3]}deg)`}
+function hearts(){for(let k=0;k<14;k++){const e=document.createElement('span');e.className='f';e.textContent='♥';e.style.left=Math.random()*95+'%';e.style.fontSize=14+Math.random()*22+'px';e.style.animationDelay=Math.random()+'s';document.body.append(e);setTimeout(()=>e.remove(),4000)}}
+function song(){try{ac=ac||new AudioContext();ac.resume();[523,659,784,659,880,784,659,587,523,659,784,1047].forEach((f,n)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+n*.35;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)})}catch(e){}}
+function next(){i=(i+1)%s.length;show();hearts();if(i==7)song()}
+btn.onclick=heart.onclick=next;show();
+</script></body></html>
